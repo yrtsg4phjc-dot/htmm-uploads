@@ -13,6 +13,7 @@ jobs:
       - name: download
         run: |
           mkdir -p clips
+          [ -f list.txt ] || { echo "no list"; exit 0; }
           while read -r url name; do
             [ -z "$url" ] && continue
             curl -sSfL -A "Mozilla/5.0" -o "clips/$name" "$url" && echo "ok $name $(stat -c%s clips/$name)" || echo "FAIL $name"
@@ -21,4 +22,5 @@ jobs:
       - name: commit
         run: |
           git config user.name clips-bot; git config user.email clips-bot@users.noreply.github.com
+          [ -f list.txt ] || exit 0
           git add clips && git commit -m "clips [skip ci]" && git push
