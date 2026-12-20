@@ -1,0 +1,8 @@
+https://videos.pexels.com/video-files/35287930/14950172_1920_1080_50fps.mp4 r_box.mp4
+https://videos.pexels.com/video-files/3417615/3417615-hd_1920_1080_24fps.mp4 r_classic.mp4
+https://videos.pexels.com/video-files/9583984/9583984-hd_1920_1080_25fps.mp4 r_shelf.mp4
+https://videos.pexels.com/video-files/10415571/10415571-hd_1920_1080_30fps.mp4 r_mem1.mp4
+https://videos.pexels.com/video-files/9130474/9130474-hd_1920_1080_30fps.mp4 r_mem2.mp4
+https://videos.pexels.com/video-files/41542263/17813965_1920_1080_59fps.mp4 r_sd.mp4
+https://videos.pexels.com/video-files/31517156/13435568_1920_1080_30fps.mp4 r_review.mp4
+https://videos.pexels.com/video-files/10273285/10273285-uhd_2732_1440_25fps.mp4 r_young.mp4
