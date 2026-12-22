@@ -1,4 +1,0 @@
-https://upload.wikimedia.org/wikipedia/commons/4/47/Kodak_Sasson_BL.jpg sasson.jpg
-https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Eastman_Kodak_HQ_1900.jpg/3840px-Eastman_Kodak_HQ_1900.jpg hq1900.jpg
-https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Fire_Door_Keep_Closed_%2820477099841%29.jpg/3840px-Fire_Door_Keep_Closed_%2820477099841%29.jpg firedoor.jpg
-https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rochester_July_7-8%2C_2025_by_Pedro_Terres_02_-_Kodak_Tower.jpg/3840px-Rochester_July_7-8%2C_2025_by_Pedro_Terres_02_-_Kodak_Tower.jpg tower.jpg
