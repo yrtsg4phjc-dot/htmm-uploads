@@ -21,12 +21,12 @@ jobs:
           # So: a name with a contact address as they ask, a pause between files, short waits of our own, and then on to the next file.
           while read -r url name; do
             [ -z "$url" ] && continue
-            case "$url" in *wikimedia.org*) UA="WhereEverybodyWent/1.0 (https://www.youtube.com/@WhereEverybodyWent)"; P=1.5;; *) UA="Mozilla/5.0"; P=0;; esac
+            case "$url" in *pexels.com*) UA="Mozilla/5.0"; P=0;; *) UA="WhereEverybodyWent/1.0 (https://www.youtube.com/@WhereEverybodyWent)"; P=1.5;; esac
             ok=0
             for k in 1 2 3 4; do
               c=$(curl -sSL --max-time 240 -A "$UA" -w '%{http_code}' -o "clips/$name" "$url" || true)
               [ "$c" = 200 ] && [ -s "clips/$name" ] && { ok=1; break; }
-              echo "try $k $name: $c"; rm -f "clips/$name"; [ "$c" = 404 ] && break; sleep $((k * 15))
+              echo "try $k $name: $c"; rm -f "clips/$name"; case "$c" in 40[0-9]|410) break;; esac; sleep $((k * 15))
             done
             [ $ok = 1 ] && echo "ok $name $(stat -c%s "clips/$name")" || echo "FAIL $name"
             sleep $P
