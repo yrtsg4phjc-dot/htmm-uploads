@@ -1,6 +1,0 @@
-https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Example.jpg/500px-Example.jpg e21.jpg
-https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Example.jpg/500px-Example.jpg e22.jpg
-https://upload.wikimedia.org/wikipedia/commons/a/a9/does_not_exist_x.jpg e23.jpg
-https://videos.pexels.com/video-files/12251723/12251723-hd_1920_1080_25fps.mp4 k1.mp4
-https://videos.pexels.com/video-files/13183769/13183769-hd_1920_1080_25fps.mp4 k2.mp4
-https://videos.pexels.com/video-files/30560423/13088499_1920_1080_30fps.mp4 k3.mp4
