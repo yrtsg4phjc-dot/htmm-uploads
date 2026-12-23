@@ -8,20 +8,34 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - name: download
+        timeout-minutes: 10
+        continue-on-error: true
         run: |
           mkdir -p clips
           [ -f list.txt ] || { echo "no list"; exit 0; }
+          # Wikimedia answers 429 after about ten quick files and then asks for a wait of many minutes, which curl's own --retry obeys (23.12.2026: a whole run hung on it).
+          # So: a name with a contact address as they ask, a pause between files, short waits of our own, and then on to the next file.
           while read -r url name; do
             [ -z "$url" ] && continue
-            curl -sSfL --retry 3 --retry-all-errors -A "Mozilla/5.0" -o "clips/$name" "$url" && echo "ok $name $(stat -c%s clips/$name)" || echo "FAIL $name"
+            case "$url" in *wikimedia.org*) UA="WhereEverybodyWent/1.0 (https://www.youtube.com/@WhereEverybodyWent)"; P=1.5;; *) UA="Mozilla/5.0"; P=0;; esac
+            ok=0
+            for k in 1 2 3 4; do
+              c=$(curl -sSL --max-time 240 -A "$UA" -w '%{http_code}' -o "clips/$name" "$url" || true)
+              [ "$c" = 200 ] && [ -s "clips/$name" ] && { ok=1; break; }
+              echo "try $k $name: $c"; rm -f "clips/$name"; [ "$c" = 404 ] && break; sleep $((k * 15))
+            done
+            [ $ok = 1 ] && echo "ok $name $(stat -c%s "clips/$name")" || echo "FAIL $name"
+            sleep $P
           done < list.txt
           find clips -size +95M -print -delete
           ls -la clips
       - name: commit
+        if: always()
         run: |
           git config user.name clips-bot; git config user.email clips-bot@users.noreply.github.com
           [ -f list.txt ] || exit 0
-          git add -A clips; git commit --allow-empty -m "clips [skip ci]" && git push
+          mkdir -p clips; git add -A clips; git commit --allow-empty -m "clips [skip ci]" && git push
